@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+    <title>How many colors</title>
+  </head>
+
+  <body>
+    <header class="container">
+      <hgroup>
+        <h1>How many colors do you need?</h1>
+        <p>Basic color theme</p>
+      </hgroup>
+    </header>
+
+    <aside>
+      <h2>Settings</h2>
+      <fieldset class="color-settings" onchange="changeColor(event)">
+        <legend><h3>Colors</h3></legend>
+        <ol>
+          <li>
+            <label class="color-variable">
+              primary
+              <input type="color" list="my-colors" name="--ui-cl-primary" value="#008080" data-default="#008080"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              secondary
+              <input type="color" list="my-colors" name="--ui-cl-secondary" value="#ff8c00" data-default="#ff8c00"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              tertiary
+              <input type="color" list="my-colors" name="--ui-cl-tertiary" value="#00274d" data-default="#00274d"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              accent
+              <input type="color" list="my-colors" name="--ui-cl-accent" value="#ff69b4" data-default="#ff69b4"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              text-primary
+              <input type="color" list="my-colors" name="--ui-cl-text-primary" value="#333333" data-default="#333333"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              text-secondary
+              <input type="color" list="my-colors" name="--ui-cl-text-secondary" value="#666666" data-default="#666666"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              text-inverse
+              <input type="color" list="my-colors" name="--ui-cl-text-inverse" value="#dddddd" data-default="#dddddd"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              text-white
+              <input type="color" list="my-colors" name="--ui-cl-text-white" value="#ffffff" data-default="#ffffff"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              background<input
+                type="color"
+                list="my-colors"
+                name="--ui-cl-background"
+                value="#ffffff"
+                data-default="#ffffff"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              surface
+              <input type="color" list="my-colors" name="--ui-cl-surface" value="#eeeeee" data-default="#eeeeee"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              surface-dark
+              <input type="color" list="my-colors" name="--ui-cl-surface-dark" value="#333333" data-default="#333333"
+            /></label>
+          </li>
+          <!-- <li>
+            <label class="color-variable">overlay<input type="color" list="my-colors" name="--ui-cl-overlay" value="#00000080" /></label>
+          </li> -->
+          <li>
+            <label class="color-variable">
+              border<input type="color" list="my-colors" name="--ui-cl-border" value="#666666" data-default="#666666"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              success<input type="color" list="my-colors" name="--ui-cl-success" value="#228b22" data-default="#228b22"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              warning<input type="color" list="my-colors" name="--ui-cl-warning" value="#ffa500" data-default="#ffa500"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              error<input type="color" list="my-colors" name="--ui-cl-error" value="#dc143c" data-default="#dc143c"
+            /></label>
+          </li>
+          <li>
+            <label class="color-variable">
+              info<input type="color" list="my-colors" name="--ui-cl-info" value="#4682b4" data-default="#4682b4"
+            /></label>
+          </li>
+        </ol>
+
+        <button type="button" onclick="resetColors()">Reset colors</button>
+      </fieldset>
+
+      <datalist id="my-colors">
+        <option value="#00000080">black-transparent-50</option>
+        <option value="#000000">black</option>
+        <option value="#333333">grey-33</option>
+        <option value="#666666">grey-66</option>
+        <option value="#dddddd">grey-DD</option>
+        <option value="#eeeeee">grey-EE</option>
+        <option value="#ffffff">white</option>
+        <option value="#008080">teal</option>
+        <option value="#ff8c00">darkorange</option>
+        <option value="#00274d">deepblue</option>
+        <option value="#ff69b4">hotpink</option>
+        <option value="#228b22">forestgreen</option>
+        <option value="#ffa500">orange</option>
+        <option value="#dc143c">crimson</option>
+        <option value="#4682b4">steelblue</option>
+      </datalist>
+    </aside>
+
+    <main id="main">
+      <hgroup>
+        <h2>Introduction</h2>
+        <p>
+          This is a simple web page with components that imitate a functional app. Its purpose is to provide a quick way
+          to check whether a color palette is well-balanced and readable. By allowing you to change all the color
+          variables used here, you can easily test if the palette is sufficient for your design needs.
+        </p>
+      </hgroup>
+
+      <h2>Components</h2>
+
+      <h3>Dialog</h3>
+
+      <dialog id="my-dialog">
+        <h3>Dialog</h3>
+        <p>
+          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Excepturi sapiente officiis voluptate deleniti cum
+          facilis dolor accusamus totam cupiditate, minima quisquam libero incidunt laudantium, delectus necessitatibus
+          asperiores error et! Cupiditate?
+        </p>
+        <button type="button" onclick="window['my-dialog'].close()">Close dialog</button>
+      </dialog>
+      <button type="button" onclick="window['my-dialog'].showModal()">Open dialog</button>
+
+      <hr />
+
+      <h3>Alert</h3>
+
+      <div class="alert success">✔ success</div>
+      <div class="alert warning">⚠ warning</div>
+      <div class="alert error">✖ error</div>
+      <div class="alert info">ℹ info</div>
+
+      <hr />
+
+      <h3>Card</h3>
+
+      <div class="card">
+        <h3>Lorem ipsum</h3>
+        <p>
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Veniam illum nihil provident consectetur facilis
+          ipsam, aspernatur deserunt dolorem laborum labore deleniti eaque unde maiores rerum.
+        </p>
+        <span class="text-secondary">Quos veritatis adipisci blanditiis culpa!</span>
+      </div>
+
+      <hr />
+
+      <h3>Button</h3>
+
+      <button type="button">Neutral</button>
+      <button type="button" class="primary">Primary</button>
+      <button type="button" class="secondary">Secondary</button>
+      <button type="button" class="tertiary">Tertiary</button>
+
+      <hr />
+
+      <h3>Input</h3>
+
+      <h4>Text</h4>
+
+      <input type="text" placeholder="textfield" />
+
+      <h4>Select</h4>
+
+      <select title="select">
+        <option value="0" selected>Option 0</option>
+        <option value="1">Option 1</option>
+        <option value="2">Option 2</option>
+        <option value="3">Option 3</option>
+      </select>
+
+      <h4>Date picker</h4>
+
+      <input type="datetime-local" title="datetime" />
+
+      <h4>Checkbox</h4>
+
+      <label><input type="checkbox" />Checkbox</label>
+      <label><input type="checkbox" disabled />Disabled</label>
+
+      <h4>Radio</h4>
+
+      <label><input type="radio" name="radio" />Radio A</label>
+      <label><input type="radio" name="radio" />Radio B</label>
+      <label><input type="radio" name="radio" />Radio C</label>
+      <label><input type="radio" name="radio" disabled />Radio disabled</label>
+
+      <h4>Range</h4>
+
+      <input type="range" title="range" list="values" max="10" />
+
+      <datalist id="values">
+        <option value="2"></option>
+        <option value="4"></option>
+        <option value="6"></option>
+        <option value="8"></option>
+        <option value="10"></option>
+      </datalist>
+
+      <h4>Progress</h4>
+
+      <progress></progress>
+
+      <hr />
+
+      <a href="#main">Link</a>
+
+      <hr />
+
+      <h3>Table</h3>
+
+      <table>
+        <caption>
+          Table caption
+        </caption>
+        <thead>
+          <tr>
+            <th>th-1</th>
+            <th>th-2</th>
+            <th>th-3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>td-1</td>
+            <td>td-2</td>
+            <td>td-3</td>
+          </tr>
+          <tr>
+            <td>td-1</td>
+            <td>td-2</td>
+            <td>td-3</td>
+          </tr>
+          <tr>
+            <td>td-1</td>
+            <td>td-2</td>
+            <td>td-3</td>
+          </tr>
+          <tr>
+            <td>td-1</td>
+            <td>td-2</td>
+            <td>td-3</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+
+    <footer class="container">
+      <h3 class="text-white">Footer</h3>
+      <p class="text-inverse">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem voluptates totam quia laboriosam cupiditate,
+        delectus dolorum quasi earum enim perspiciatis dignissimos distinctio itaque asperiores consequuntur aliquid
+        architecto accusamus velit recusandae!
+      </p>
+    </footer>
+  </body>
+</html>
